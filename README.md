@@ -4,6 +4,12 @@
 Track tasks across multiple projects. Built to last. Works with your existing local MongoDB.
 
 ---
+<img width="1324" height="656" alt="image" src="https://github.com/user-attachments/assets/06fbac4a-7961-4483-bc3b-dc5024874112" />
+
+<img width="1324" height="656" alt="image" src="https://github.com/user-attachments/assets/9307360b-1c51-4c57-9e10-56985ccd6863" />
+
+<img width="1324" height="656" alt="image" src="https://github.com/user-attachments/assets/5456b5ac-71ff-4a27-b947-1c816ba6933a" />
+
 
 ## Quick Start (Docker — recommended)
 
