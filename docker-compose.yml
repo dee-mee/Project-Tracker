@@ -1,0 +1,49 @@
+version: '3.9'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Project Tracker — Docker Compose
+# Uses your existing local MongoDB (no separate MongoDB container needed).
+# host.docker.internal resolves to your host machine from inside Docker.
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Django backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tracker_backend
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Linux: maps host.docker.internal to host IP
+    environment:
+      # ⚠️  Generate a real secret key before pushing to production:
+      # python3 -c "import secrets; print(secrets.token_urlsafe(50))"
+      SECRET_KEY: ${SECRET_KEY:-change-this-before-going-to-production}
+      DEBUG: ${DEBUG:-false}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      MONGO_URI: ${MONGO_URI:-mongodb://host.docker.internal:27017}
+      MONGO_DB: ${MONGO_DB:-project_tracker}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/projects/', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      start_period: 20s
+
+  # ── React frontend ──────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tracker_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"

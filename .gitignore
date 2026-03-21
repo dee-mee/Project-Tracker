@@ -1,0 +1,160 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+wheels/
+pip-wheel-metadata/
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# ─── Environment / Secrets ────────────────────────────────────────────────────
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+*.env
+!.env.example
+
+# Django secret files
+secret_key.txt
+secrets.json
+
+# ─── Django ───────────────────────────────────────────────────────────────────
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/tmp/*.sqlite3
+staticfiles/
+media/
+
+# ─── Node / React / Vite ──────────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+frontend/build/
+frontend/dist/
+frontend/.vite/
+build/
+dist/
+
+# Cache
+.npm/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+
+# ─── Docker ───────────────────────────────────────────────────────────────────
+# Don't ignore docker-compose.yml itself — it's needed
+# But ignore any override files that may contain local secrets
+docker-compose.override.yml
+docker-compose.local.yml
+.docker/
+
+# ─── MongoDB / Database ───────────────────────────────────────────────────────
+*.sqlite3
+mongo-data/
+data/db/
+dump/
+mongodump/
+
+# ─── IDE / Editor ─────────────────────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+.Trash-*
+.fuse_hidden*
+.directory
+.nfs*
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+gunicorn.log
+access.log
+error.log
+
+# ─── SSL / Certificates ───────────────────────────────────────────────────────
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+certs/
+ssl/
+
+# ─── Backup files ─────────────────────────────────────────────────────────────
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+*.temp
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+.hypothesis/
+test-results/
+
+# ─── Compiled / Binary ────────────────────────────────────────────────────────
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+*.dylib
